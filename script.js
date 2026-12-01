@@ -222,7 +222,6 @@ function selectAnswer(answer, selectedButton) {
 function endGame() {
     clearInterval(timer);
     clearTimeout(questionTimeout);
-    clearInterval(timer);
     questionContainer.classList.add('hide');
     answerButtonsElement.classList.add('hide');
     infoContainer.classList.add('hide');
