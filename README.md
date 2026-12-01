@@ -1,83 +1,42 @@
-🧠 Online Quiz Game
+# Online Quiz Game
 
-An interactive and responsive web-based quiz game that allows users to test their knowledge across three difficulty levels: Easy, Medium, and Hard. It features a score tracker, timer, and final results summary.
+A responsive browser-based quiz game with Easy, Medium and Hard difficulty levels, multiple-choice questions, a countdown timer, score tracking and a results screen.
 
-🔥 Features
+## Features
+- Three difficulty levels
+- Randomized multiple-choice questions
+- Countdown timer
+- Immediate answer feedback
+- Score and elapsed-time summary
+- Restart and back navigation
+- Responsive layout
 
-•	🎯 Three difficulty levels: Easy, Medium, Hard
+## Technology
+- HTML5
+- CSS3
+- Vanilla JavaScript
 
-•	⏱️ Countdown timer for each quiz session
+## Project files
+- `index.html` — page structure
+- `style.css` — layout and styling
+- `script.js` — quiz questions and game logic
+- `background.jpeg` — page background image
 
-•	🧠 Randomized multiple-choice questions
-
-•	✅ Instant feedback with colored answer indicators
-
-•	📊 Final results display (score + time spent)
-
-•	♻️ Restart and back navigation options
-
-•	📱 Responsive and user-friendly design
-
-💻 Tech Stack
-
-• HTML5 – Page structure and content
-
-• CSS3 – Styling and layout
-
-• JavaScript (Vanilla) – Game logic and interactivity
-
-🗂️ Project Structure
-
-
-online-quiz/
-
-│
-
-├── index.html    
-
-├── style.css         
-
-├── script.js         
-
-└── background.jpeg   
-
-
-🚀 How to Run
-
-1. Clone the repository:
-   
+## Run locally
+1. Clone this repository:
+   ```bash
    git clone https://github.com/shaikirfan78676/quiz.git
-   
-3. Navigate to the project folder:
+   ```
+2. Open the repository folder.
+3. Open `index.html` in a modern browser.
 
-   cd online-quiz
+No server or package installation is required.
 
-5. Open index.html in your browser:
-   
-   - Double-click the file
-     
-   - Or right-click → “Open with” → your preferred browser
-     
-⚠️ No server or dependencies needed—this is a static frontend project.
+## Notes
+This is a static frontend project. Scores are not saved to a shared account or backend.
 
-📌 Future Improvements
+## Author
+Shaik Irfan — [GitHub profile](https://github.com/shaikirfan78676)
 
-•	Add sound effects and animations
-
-•	Add timer per question instead of per game
-
-•	Save scores using local storage or a backend
-
-•	Add user authentication and leaderboard
-
-📝 License
-
-This project is licensed under the MIT License.
-
-Feel free to use, modify, and share it!
-
-🙌 Author
-
-Developed by [Your Name] – 4th Year CSE Student
-
-GitHub Profile: https://github.com/shaikirfan78676
+## License
+No license file is currently provided. Reuse and redistribution permissions should not be assumed until a license is added.
