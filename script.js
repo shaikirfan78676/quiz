@@ -118,6 +118,8 @@ const questions = {
 let currentQuestionIndex = 0;
 let score = 0;
 let timer;
+let questionTimeout;
+let answered = false;
 let timeLeft = 30;
 let selectedLevel = '';
 let totalTimeSpent = 0;
@@ -151,6 +153,10 @@ function selectDifficulty(level) {
 }
 
 function startGame() {
+    clearInterval(timer);
+    clearTimeout(questionTimeout);
+    answered = false;
+    resultsContainer.classList.add('hide');
     startButton.classList.add('hide');
     questionContainer.classList.remove('hide');
     answerButtonsElement.classList.remove('hide');
@@ -189,12 +195,16 @@ function nextQuestion() {
 }
 
 function resetState() {
+    answered = false;
     while (answerButtonsElement.firstChild) {
         answerButtonsElement.removeChild(answerButtonsElement.firstChild);
     }
 }
 
 function selectAnswer(answer, selectedButton) {
+    if (answered) return;
+    answered = true;
+    [...answerButtonsElement.children].forEach(button => { button.disabled = true; });
     if (answer.correct) {
         score++;
         selectedButton.classList.add('correct');
@@ -203,13 +213,15 @@ function selectAnswer(answer, selectedButton) {
     }
     if (questions[selectedLevel].length > currentQuestionIndex + 1) {
         currentQuestionIndex++;
-        setTimeout(() => nextQuestion(), 1000);
+        questionTimeout = setTimeout(() => nextQuestion(), 1000);
     } else {
-        setTimeout(() => endGame(), 1000);
+        questionTimeout = setTimeout(() => endGame(), 1000);
     }
 }
 
 function endGame() {
+    clearInterval(timer);
+    clearTimeout(questionTimeout);
     clearInterval(timer);
     questionContainer.classList.add('hide');
     answerButtonsElement.classList.add('hide');
@@ -221,6 +233,9 @@ function endGame() {
 
 function goBack() {
     clearInterval(timer);
+    clearTimeout(questionTimeout);
+    answered = false;
+    clearInterval(timer);
     difficultyContainer.classList.remove('hide');
     questionContainer.classList.add('hide');
     answerButtonsElement.classList.add('hide');
@@ -231,6 +246,10 @@ function goBack() {
 }
 
 function restartGame() {
+    clearInterval(timer);
+    clearTimeout(questionTimeout);
+    answered = false;
+    selectedLevel = '';
     resultsContainer.classList.add('hide');
     difficultyContainer.classList.remove('hide');
 }
