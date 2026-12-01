@@ -203,9 +203,9 @@ function selectAnswer(answer, selectedButton) {
     }
     if (questions[selectedLevel].length > currentQuestionIndex + 1) {
         currentQuestionIndex++;
-        setTimeout(() => nextQuestion(), 1000);
+        questionTimeout = setTimeout(() => nextQuestion(), 1000);
     } else {
-        setTimeout(() => endGame(), 1000);
+        questionTimeout = setTimeout(() => endGame(), 1000);
     }
 }
 
